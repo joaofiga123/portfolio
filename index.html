@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jão | Design, ilustração e animação</title>
+<meta name="description" content="Portfólio de João Pedro Figueiredo, o Jão: design, ilustração e animação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{--vermelho:#9b111e;--tinta:#1a1a1a;--branco:#fff;--luz:#f0f0f0;--papel:#141414;--c1:#1a1a1a;--c2:#212121;--c3:#292929;color-scheme:dark;--lado:clamp(18px,4vw,64px);
+--forte:"Red Hat Display","Segoe UI",system-ui,sans-serif;--texto:"Red Hat Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--luz);font:400 16px/1.65 var(--texto);min-height:100vh;display:flex;flex-direction:column}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}.sobre :focus-visible{outline-color:var(--vermelho)}
+h1,h2,h3{font-family:var(--forte);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,2.8vw,38px)}
+h2{font-size:clamp(22px,2.2vw,30px)}
+h3{font-size:16px;line-height:1.15}
+p{margin:0}
+.pular{position:absolute;left:-9999px}.pular:focus{left:8px;top:8px;background:#fff;color:var(--tinta);padding:10px;z-index:30}
+
+.topo{position:sticky;top:0;z-index:20;background:var(--papel);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:16px var(--lado)}
+.topo .marca img{width:84px}
+.menu{list-style:none;display:flex;gap:clamp(20px,3vw,44px);margin:0;padding:0}
+.menu li{position:relative}
+.menu a{display:block;padding:10px 0;text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.menu a:hover,.menu a[aria-current]{border-color:currentColor}
+.menu a[aria-current]{border-color:var(--vermelho)}
+.sub{list-style:none;margin:0;padding:8px 0;position:absolute;left:-20px;top:100%;background:var(--c2);min-width:180px;visibility:hidden;opacity:0;transition:opacity .15s}
+.menu li:hover>.sub,.menu li:focus-within>.sub{visibility:visible;opacity:1}
+.sub a{padding:8px 20px;border:0}
+.sub a:hover{background:#fff;color:var(--tinta)}
+.abre{display:none;background:none;border:1px solid currentColor;border-radius:4px;min-height:44px;padding:0 16px;font-weight:500;cursor:pointer}
+
+main{flex:1}
+main:focus{outline:none}
+.capa{position:relative;background:#111;overflow:hidden}
+.capa>img{width:100%;height:calc(100vh - 88px);min-height:420px;object-fit:cover}
+.capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.capa>.slide.on{opacity:1}
+.capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
+.capa h1 img{width:clamp(180px,26vw,400px)}
+.portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;background:var(--papel)}
+.porta{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;text-decoration:none;isolation:isolate;container-type:inline-size}
+.muro{position:absolute;left:-30cqw;top:50%;display:grid;gap:3cqw;transform:translateY(-50%) rotate(-20deg);transform-origin:80cqw 50%}
+.fila{display:flex;width:max-content;animation:passa 26s linear infinite;animation-play-state:paused}
+.fila:nth-child(even){margin-left:-22cqw}
+.fila>*{flex:none;width:44cqw;height:44cqw;margin-right:3cqw;object-fit:cover;background:#2a2a2a;max-width:none}
+.porta.viva .fila{animation-play-state:running}
+@keyframes passa{to{transform:translateX(-50%)}}
+.porta::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);transition:background .4s}
+.porta.viva::after{background:rgba(0,0,0,.36)}
+.porta h2{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(28px,2.7vw,42px);text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.portas .porta{background:#111}
+.porta:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.contato li a,.projeto .tipos a,.volta a{text-decoration-color:var(--vermelho);text-decoration-thickness:2px;text-underline-offset:5px}
+.palco{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--tinta)}
+.camada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.camada.on{opacity:1}
+.porta.animacao img.camada{object-position:88% 50%}
+.legenda{font-size:13px;position:absolute;left:0;bottom:0;z-index:2;background:#fff;color:var(--tinta);font-weight:500;padding:8px 14px;opacity:0;transition:opacity .3s}
+.porta.viva .legenda,.palco:focus-visible .legenda{font-size:13px;opacity:1}
+.faixa{padding:clamp(40px,5vw,72px) var(--lado)}
+.faixa>h1,.faixa>h2{text-align:center;margin-bottom:clamp(24px,3vw,40px)}
+.design{background:var(--c1)}
+.ilustracao{background:var(--c2)}
+.animacao{background:var(--c3)}
+.grade{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,24px);max-width:1500px;margin:auto}
+.cartao{grid-column:span 2;text-decoration:none}
+.cartao.largo{grid-column:span 6}
+.g2 .cartao:not(.largo){grid-column:span 3}
+.cartao .moldura{position:relative;overflow:hidden;background:var(--tinta)}
+.cartao img,.cartao video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cartao.largo img{aspect-ratio:2.4}
+.cartao:hover img,.cartao:hover video{transform:scale(1.035)}
+.cartao h3{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;background:rgba(0,0,0,.5);font-weight:700;font-size:clamp(22px,2.1vw,32px);opacity:0;transition:opacity .3s}
+.cartao h3 span{text-decoration:underline;text-decoration-color:var(--vermelho);text-decoration-thickness:3px;text-underline-offset:9px;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.cartao:hover h3,.cartao:focus-visible h3{opacity:1}
+@media(hover:none){.cartao h3{opacity:1;background:rgba(0,0,0,.35)}}
+
+.projeto{padding:clamp(36px,5vw,72px) var(--lado) clamp(56px,7vw,104px)}
+.projeto header{max-width:1500px;margin:0 auto clamp(28px,4vw,56px);display:grid;grid-template-columns:clamp(150px,17vw,240px) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:center}
+.fala strong{font-weight:600}
+.projeto .resumo{display:grid;gap:16px}
+.redondo{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#454545}.redondo img,.redondo video{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);transform:scale(var(--z))}
+@media(max-width:600px){.projeto header{grid-template-columns:1fr}.redondo{width:150px}}
+.projeto .tipos{display:flex;gap:20px;font-weight:500}
+.projeto h1{font-size:clamp(26px,2.7vw,36px)}
+.projeto .fala{max-width:62ch}
+.pilha{display:grid;gap:clamp(16px,2.4vw,36px);max-width:1500px;margin:auto}
+.pilha img{width:100%}
+.pilha .alto{justify-self:center;width:min(100%,620px)}
+.trios{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.2vw,36px) clamp(12px,1.6vw,24px)}
+.trio{margin:0;min-width:0}.trio.cinco{grid-column:1/-1}
+.tiras{display:flex;gap:4px;aspect-ratio:1;background:#000;overflow:hidden}.cinco .tiras{aspect-ratio:5/2.4}
+.tira{flex:1;position:relative;overflow:hidden;padding:0;border:0;background:#454545}
+.tira img{position:absolute;left:50%;width:auto;max-width:none;transform-origin:0 35%;transition:scale .45s ease}
+.pedido{display:flex;gap:16px;align-items:flex-start;width:fit-content;max-width:min(100%,640px);margin:clamp(8px,1.6vw,24px) auto clamp(14px,1.6vw,24px);padding:18px 24px 18px 18px;background:#0c0c0c;border-radius:4px}.pedido strong{display:block;font-weight:600}
+.ficha{margin:0}.ficha>div{display:flex;justify-content:center;gap:clamp(12px,1.6vw,24px)}.pilha .pedido img{flex:none;width:56px;border-radius:50%}.ficha>div img{flex:1;min-width:0;max-width:620px;align-self:flex-start;background:#454545}.ficha>div img+img{background:#e2e2e2}.ficha figcaption{margin-top:10px;font-weight:500;text-align:center}
+.etapas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}.etapas img:last-child:nth-child(odd){grid-column:1/-1}
+@media(hover:hover){.tira:hover img{scale:1.08}}
+@media(max-width:820px){.trios{grid-template-columns:1fr}}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px 28px;max-width:1500px;margin:0 auto}
+.atalhos button{font:inherit;font-weight:500;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--vermelho);text-decoration-thickness:2px;text-underline-offset:5px}
+.atalhos button:hover{text-decoration-color:#fff}
+.grupo{max-width:1500px;margin:clamp(28px,3.5vw,52px) auto 0;padding-top:clamp(16px,1.6vw,24px);border-top:1px solid rgba(255,255,255,.2);scroll-margin-top:88px}
+.grupo h2{margin-bottom:clamp(18px,2vw,30px)}
+.mural.cenas,.mural.discos{columns:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,24px)}
+.obra{margin:0;min-width:0;display:flex;flex-direction:column}.obra .peca{flex:1;min-height:0}
+.obra figcaption,.trio figcaption{margin-top:10px;font-weight:500}figcaption span{display:block;font-weight:400;font-size:14px;margin-top:2px}
+.cenas .obra,.discos .obra{grid-column:span 2}.obra .peca{margin:0}.cenas .larga{grid-column:span 3}.cenas .inteira{grid-column:1/-1}.cenas .larga .peca img,.ao-lado video{display:block;width:100%;height:auto;aspect-ratio:2.4;object-fit:cover;background:#111}
+.cenas .peca img,.discos .peca img{height:100%;object-fit:cover}
+.mural{columns:4;column-gap:clamp(12px,1.6vw,24px);max-width:1500px;margin:auto}
+.peca{display:block;position:relative;width:100%;padding:0;border:0;background:none;margin:0 0 clamp(12px,1.6vw,24px);break-inside:avoid}
+.peca{overflow:hidden}.peca img{width:100%;transition:scale .45s ease}
+@media(hover:hover){.peca:hover img{scale:1.05}}
+.larga{column-span:all}
+.video{max-width:1100px;margin:clamp(16px,2.4vw,36px) auto 0;text-align:center}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;background:#111;display:block}
+.video.pe iframe{aspect-ratio:9/16;max-width:420px;margin:auto}
+.loops{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-flow:dense;gap:clamp(8px,1vw,16px);max-width:1500px;margin:clamp(24px,3vw,48px) auto}
+.loops video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#6ba8dc}
+.loops>:nth-child(1){grid-area:1/1/3/3}.loops>:nth-child(10){grid-area:3/4/5/6}
+@media(max-width:820px){.loops{grid-template-columns:1fr 1fr}.loops>:nth-child(1),.loops>:nth-child(10){grid-area:auto/span 2/span 2}}
+.processo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px);margin-top:clamp(12px,1.6vw,24px)}
+.processo video:first-child{grid-column:1/-1}
+.processo video{display:block;width:100%;aspect-ratio:2.42;object-fit:cover;background:#111}
+@media(max-width:820px){.processo{grid-template-columns:1fr}}
+.faixa-unica img{width:100%}
+.elenco{--h:clamp(420px,38vw,620px);display:flex;gap:4px;height:var(--h);background:#000;overflow:hidden}
+.elenco button{flex:1 1 0;min-width:0;height:100%;position:relative;overflow:hidden;padding:0;border:0;background:#454545;transition:flex .5s cubic-bezier(.2,.8,.2,1)}
+.elenco img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(var(--c));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.elenco button:hover,.elenco:not(:hover) button:focus-visible{flex:0 0 calc(var(--h)*var(--r))}
+.elenco button:hover img,.elenco:not(:hover) button:focus-visible img{transform:translateX(-50%)}
+.elenco button:focus-visible{outline-offset:-3px}
+@media(max-width:820px){.elenco{overflow-x:auto}.elenco button{flex:0 0 96px}}
+.quadros{--g:clamp(12px,1.6vw,24px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}.quadros img{width:calc((100% - 2*var(--g))/3 - .1px);aspect-ratio:1;object-fit:cover;background:#454545}
+.telas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}.telas img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:820px){.quadros img{width:calc((100% - var(--g))/2 - .1px)}.telas{grid-template-columns:1fr}}
+.item{margin:0;min-width:0}.item figcaption,.leg{margin-top:10px;font-weight:500;text-align:center}.item .alto{margin:auto}.video .botao{display:table;margin-inline:auto}
+.filme video{display:block;margin:auto;max-width:100%;max-height:85vh;background:#111}
+.botao{display:inline-block;margin-top:18px;padding:12px 24px;background:#fff;color:var(--tinta);text-decoration:none;font-weight:500;border-radius:4px;font-size:15px}
+.botao:hover{background:var(--vermelho);color:#fff}
+.volta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:1500px;margin:clamp(36px,5vw,72px) auto 0;font-weight:500}
+
+.sobre{display:grid;grid-template-columns:clamp(240px,25vw,360px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(40px,6vw,88px) var(--lado);background:var(--branco);color:var(--tinta)}
+.sobre>.redondo{width:100%}
+.sobre .conteudo{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:36px;align-content:center}
+.sobre h1{font-size:clamp(26px,2.7vw,36px)}
+.sobre .fala{max-width:58ch;display:grid;gap:1em}
+.mais{font-weight:500;text-decoration-color:var(--vermelho);text-underline-offset:5px}.mais:hover{color:var(--vermelho)}
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px;max-width:900px}
+.dados h2{font-size:17px;letter-spacing:0;margin-bottom:10px}
+.dados dl,.dados dd{margin:0}.dados dt{font-weight:500;color:var(--vermelho)}.dados dd+dt{margin-top:12px}
+
+.contato{background:#333;min-height:calc(100vh - 88px);display:grid;grid-template-columns:3fr 2fr;overflow:hidden}
+.contato>div{padding:clamp(48px,7vw,104px) var(--lado);align-self:center;display:grid;gap:36px;min-width:0}
+
+.contato ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.contato li span{display:block;font-weight:500}
+.contato li a{font-family:var(--forte);font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.2;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+.contato li a:hover{text-decoration-color:#fff}
+.contato>img{width:100%;height:100%;object-fit:cover}
+
+.rodape{background:#0c0c0c;color:#fff;padding:32px var(--lado);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.rodape{font-size:14px}.rodape img{width:72px}.rodape nav{display:flex;gap:28px;flex-wrap:wrap}
+
+@media(max-width:820px){
+body{font-size:16px}
+.topo{flex-wrap:wrap;gap:0;padding-block:12px}
+.abre{display:block}
+.topo nav{display:none;width:100%}
+.topo.aberto nav{display:block;padding-top:10px}
+.menu{display:block}
+.menu a{padding:12px 0;font-size:17px;border:0}
+.sub{position:static;visibility:visible;opacity:1;padding:0 0 0 20px}
+.sub a{font-size:16px;padding:10px 0}
+.capa>img{height:72vh;object-position:52% 50%}
+.portas,.sobre,.contato{grid-template-columns:minmax(0,1fr)}
+.porta{aspect-ratio:1}
+.cartao,.cartao.largo,.g2 .cartao:not(.largo){grid-column:span 6}
+.cartao.largo img{aspect-ratio:4/3}
+.mural{columns:2}.cenas .larga{grid-column:1/-1}.discos .obra{grid-column:1/-1}
+.sobre>.redondo{width:min(62vw,260px)}
+.contato{min-height:0}.contato>img{max-height:110vw;object-position:50% 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo" onclick="event.preventDefault();document.getElementById('conteudo').focus()">Pular para o conteúdo</a>
+<header class="topo" id="topo">
+<a class="marca" href="#/"><img src="img/logo-branco.png" alt="Jão, página inicial"></a>
+<button class="abre" id="abre" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Principal"><ul class="menu">
+<li><a href="#/">Home</a></li>
+<li><a href="#/sobre">Sobre o João</a></li>
+<li><a href="#/portfolio">Portfólio</a><ul class="sub">
+<li><a href="#/portfolio/design">Design</a></li><li><a href="#/portfolio/ilustracao">Ilustração</a></li><li><a href="#/portfolio/animacao">Animação</a></li></ul></li>
+<li><a href="#/contatos">Contatos</a></li>
+</ul></nav>
+</header>
+<main id="conteudo" tabindex="-1"></main>
+<footer class="rodape"><img src="img/logo-branco.png" alt="Jão"><nav aria-label="Contato"><a href="mailto:joaofiga123@gmail.com">E-mail</a><a href="https://www.instagram.com/artdujao/" target="_blank" rel="noopener">Instagram</a></nav></footer>
+<script>
+const DIM={"skycaravan-1":[1920,1080],"skycaravan-2":[1920,1080],"skycaravan-3":[1920,1080],"skycaravan-4":[1920,1080],"skycaravan-5":[1920,1080],"skycaravan-6":[1920,1080],"skycaravan-7":[1920,1080],"perseguicao":[2000,854],"perseguicao-traco":[2000,854],"perseguicao-e1":[2000,854],"vidabela-capa":[1500,1500],"armadura-traco":[1052,1512],"armadura":[1052,1512],"astronauta":[956,1700],"bravarda-1":[2000,1112],"bravarda-2":[2000,1081],"bravarda-3":[1520,1086],"bravarda-4":[1600,1024],"campo-traco":[2000,1006],"campo":[2000,1006],"cavalo-traco":[916,1512],"cavalo":[916,1512],"crocodilo-traco":[1381,1512],"crocodilo":[1381,1512],"demonio-traco":[1035,1512],"demonio":[1035,1512],"dino-e1":[2000,833],"dino-e2":[1307,544],"dino-traco":[2000,833],"dino":[2000,833],"eclipse":[1207,1512],"esfinge-traco":[967,1512],"esfinge":[967,1512],"espadao-traco":[1308,1512],"espadao":[1310,1512],"estrada-e1":[1334,522],"estrada-e2":[1210,504],"estrada-traco":[2000,833],"estrada":[2000,833],"ets":[1500,1500],"exploradora-traco":[777,1512],"exploradora":[777,1512],"fada-traco":[1995,852],"fada":[2000,854],"fera-espadas-traco":[1146,1512],"fera-espadas":[1146,1512],"fera":[956,1700],"fronteira-1":[1548,926],"fronteira-2":[2000,1086],"fronteira-3":[2000,1086],"grava-1":[2000,1119],"grava-2":[2000,1086],"grava-3":[2000,1086],"grava-4":[1680,1086],"guaxinim-traco":[1232,1512],"guaxinim":[1232,1512],"guerreira-traco":[1082,1512],"guerreira":[1082,1512],"hellboy-traco":[908,1512],"hellboy":[908,1512],"joao":[659,1204],"lanceiro-traco":[1512,1410],"lanceiro":[1512,1415],"macaco-e1":[1904,1567],"macaco-traco":[1512,1283],"macaco":[1512,1270],"machado-traco":[597,1512],"machado":[597,1512],"mago-traco":[675,1512],"mago":[675,1512],"mergulhador-traco":[872,1512],"mergulhador":[872,1512],"monstro-e1":[1362,602],"monstro-traco":[1362,602],"monstro":[2400,1000],"moto":[1500,1500],"nina-1":[744,1024],"paladino-traco":[1249,1512],"paladino":[1249,1512],"patinadora-traco":[1006,1512],"patinadora":[1006,1512],"pistoleiro-traco":[1020,1512],"pistoleiro":[1020,1512],"rei":[956,1700],"rua-1":[2000,1086],"rua-2":[2000,1086],"rua-3":[2000,1086],"rua-4":[2000,1086],"sapo-traco":[1260,1512],"sapo":[1260,1512],"shinobi-traco":[885,1512],"shinobi":[885,1512],"shock-1":[2000,1086],"shock-2":[2000,1086],"sobrevivente-traco":[1074,1512],"sobrevivente":[1074,1512],"voando":[1500,1500]};
+const TIPOS={design:"Design",ilustracao:"Ilustração",animacao:"Animação"};
+// "texto" vazio não aparece no site. Os textos vêm das respostas em perguntas.md.
+const PROJETOS=[
+{id:"vidabela",circulo:["vidabela-a2.mp4",50,50,1],nome:"A vida é bela",tipos:["animacao"],capa:"vidabela-a2.mp4",texto:"Clipe de animação criado a convite do produtor musical Nitcho, com a proposta de ser uma versão brasileira de “Feels Like Summer”, do Childish Gambino. Com a paleta de cores da capa do disco, o clipe retrata os artistas e a equipe que participaram do álbum, além de personalidades conhecidas, em situações cotidianas que revelam a beleza das coisas simples. Fui responsável pela <strong>criação</strong>, <strong>animação</strong> e <strong>edição</strong>.",imgs:["vidabela-capa"],video:{youtube:"v4wYnxjintQ"},loops:[7,0,1,2,3,4,5,6,8,11,9,10,12,13].map(n=>"vidabela-a"+n)},
+{id:"grava",circulo:["grava-circulo",50,50,1.2],nome:"Coletivo GRAVA",tipos:["design"],capa:"grava-1",texto:"O Coletivo GRAVA reúne artistas do Rio de Janeiro e leva seus trabalhos a feiras de arte impressa. Fui contratado para criar a marca do coletivo, do <strong>conceito</strong> à <strong>identidade visual</strong>, com suas <strong>aplicações</strong> e diferentes <strong>layouts</strong> para vídeos e para o Instagram.",imgs:["grava-1","grava-2","grava-3","grava-4"],video:{drive:"1FOg8Yzun87wtCMB-Su4ItBSkj8RxniMT",pe:true}},
+{id:"bravarda",circulo:["bravarda-1",49.98,41.07,2.28],nome:"Studio Bravarda",tipos:["design","animacao"],capa:"bravarda-1",texto:"O Studio Bravarda foi um estúdio brasileiro de videogames, do Rio de Janeiro, que lançou dois jogos: Sky Caravan e Extremely Powerful Capybaras. Fui responsável pela <strong>identidade visual</strong> do estúdio e pelo <strong>motion</strong> da marca.",imgs:["bravarda-1","bravarda-2","bravarda-3","bravarda-4"],video:{arquivo:"bravarda",capa:"bravarda-1"}},
+{id:"skycaravan",circulo:["skycaravan-1",48.91,50.58,3.14],nome:"Sky Caravan",tipos:["ilustracao","animacao"],capa:"skycaravan-1",texto:"Sky Caravan é um RPG baseado em texto do Studio Bravarda, lançado na Steam em 2022. Participei do projeto inteiro: criei a <strong>key art</strong> da Steam, todos os <strong>personagens</strong>, as <strong>animações</strong> e o <strong>layout da HUD e da UI</strong>.",imgs:["skycaravan-1"],video:{youtube:"ocdjp6RXKtU"},partes:[
+ {nome:"Personagens",imgs:["skycaravan-personagens.jpg"],elenco:[["Jackie",801,44],["Kleber",723,52],["Barto",901,38],["Horacio",919,30],["Capybarman",746,42],["Gabriela",883,26],["Rosana",760,48],["Silva",919,54],["Marimbondo",914,47]]},
+ {nome:"Animações",classe:"quadros",imgs:[0,1,2,3,4].map(n=>`skycaravan-g${n}.gif`)},
+ {nome:"HUD e UI",classe:"telas",imgs:[2,3,4,5,6,7].map(n=>`skycaravan-${n}.jpg`)}]},
+{id:"shock",circulo:["shock-1",92.09,10.91,2.54],nome:"Shock Games",tipos:["design"],capa:"shock-1",texto:"A Shock Games é uma loja de videogames. Trabalhei lá como <strong>designer</strong> e produzi estas <strong>peças de design</strong> para as redes sociais. Elas são da Batalha Relâmpago, um evento semanal em que o público escolhia entre os jogos em disputa, e o vencedor entrava em promoção.",imgs:["shock-1","shock-2"]},
+{id:"autorais",circulo:["dino",4.27,0,1.26],nome:"Ilustrações autorais",tipos:["ilustracao"],capa:"dino",foco:"8% 50%",texto:"",largo:true,grupos:[
+ {nome:"Personagens",trios:[
+  {nome:"Fallout",texto:"Fan art da série Fallout, da Amazon",imgs:["armadura","exploradora","pistoleiro"]},
+  {nome:"Hellboy",texto:"Fan art de Hellboy",imgs:["hellboy","mergulhador","demonio"]},
+  {nome:"Sekiro",texto:"Fan art de Sekiro: Shadows Die Twice",imgs:["shinobi","macaco","lanceiro"]},
+  {nome:"Elden Ring",texto:"Fan art de Elden Ring. Que jogo...",imgs:["guerreira","fera-espadas","espadao"]},
+  {nome:"Apocalipse zumbi",imgs:["sobrevivente","patinadora","machado"]},
+  {nome:"Desafios",fala:"Um desafio que lancei a mim mesmo: criar personagens a partir de temas e características aleatórias.",imgs:["mago","eclipse","sapo"]},
+  {nome:"Ideias dos seguidores",largo:true,imgs:["esfinge","cavalo","crocodilo","paladino","guaxinim"]}]},
+ {nome:"Composições",classe:"cenas",imgs:["perseguicao","monstro","dino","estrada","fada","campo","rei","astronauta","fera"],videos:["perseguicao","monstro","dino","estrada","campo"]},
+ {nome:"Capas de álbum",classe:"discos",imgs:["moto","ets","voando"]}]},
+{id:"rua",circulo:["rua-1",76.69,26.93,2.28],nome:"Projeto Rua",tipos:["ilustracao","animacao"],capa:"rua-1",foco:"92% 50%",texto:"Rua é um jogo cozy do Studio Bravarda em que você constrói o seu próprio bairro, com um clima bem brasileiro e uma proposta leve e tranquila. Criei e desenhei todos os <strong>personagens</strong> e fiz a <strong>identidade visual</strong>, as <strong>animações</strong> e os <strong>ícones de comida</strong>.",imgs:["rua-1","rua-2","rua-3","rua-4"],video:{arquivo:"rua-trailer",capa:"rua-1"}},
+{id:"fronteira",circulo:["fronteira-1",79.21,0.05,2.66],nome:"Além da Fronteira",tipos:["ilustracao","animacao"],capa:"fronteira-1",foco:"82% 50%",texto:"Além da Fronteira é um quadrinho digital que desenvolvi na Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio). É um projeto autoral, em que fiz a <strong>criação</strong>, o <strong>roteiro</strong>, as <strong>ilustrações</strong> e a <strong>animação</strong>.",imgs:["fronteira-1","fronteira-2","fronteira-3"],video:{youtube:"x4r_wI2ScVU"}},
+{id:"nina",circulo:["nina-1",39.58,45.94,1.92],nome:"Nina vai à escola",tipos:["ilustracao","design"],capa:"nina-1",texto:"Nina vai à escola é um projeto autoral de capa de livro infantil. Fiz a <strong>ilustração</strong> e o <strong>design da capa</strong>.",imgs:["nina-1"]}
+];
+const LARGAS=["perseguicao","monstro","dino","estrada","fada","campo"];
+const $=s=>document.querySelector(s),tela=$("#conteudo"),topo=$("#topo"),abre=$("#abre");
+// Os personagens são PNG transparente; o resto é jpg.
+const SEM_FUNDO=new Set(PROJETOS.find(p=>p.grupos).grupos[0].trios.flatMap(t=>t.imgs)),semFundo=n=>SEM_FUNDO.has(n.replace(/-(traco|e1|e2)$/,"")),arq=n=>`img/${n}.${semFundo(n)?"png":"jpg"}`;
+const img=(n,alt,x="")=>{const d=DIM[n]||[4,3];return `<img src="${arq(n)}" width="${d[0]}" height="${d[1]}" alt="${alt}" ${x}>`};
+const etapas=n=>[n,...["-traco","-e1","-e2"].map(s=>n+s).filter(k=>DIM[k])];
+const capa=p=>p.capa.endsWith(".mp4")?`<video src="img/${p.capa}#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>`:img(p.capa,"",'loading="lazy"');
+// Recorte redondo: imagem, posicao horizontal %, posicao vertical %, zoom. Ajustado em escolha/circulos.html
+const RETRATO=["joao",0,24.71,1.14];
+const redondo=([n,x,y,z],alt="")=>`<div class="redondo" style="--x:${x}%;--y:${y}%;--z:${z}">${n.endsWith(".mp4")?capa({capa:n}):img(n,alt)}</div>`;
+const cartao=p=>`<a class="cartao${p.largo?" largo":""}" href="#/projeto/${p.id}" ><div class="moldura">${capa(p)}<h3><span>${p.nome}</span></h3></div></a>`;
+const secao=(t,h)=>{const l=PROJETOS.filter(p=>p.tipos.includes(t)).sort((a,b)=>!!b.largo-!!a.largo),n=l.filter(p=>!p.largo).length;
+ return `<section class="faixa ${t}"><${h} class="cor">${TIPOS[t]}</${h}><div class="grade${n%3?" g2":""}">${l.map(cartao).join("")}</div></section>`};
+const legV=k=>LEGENDAS[k]?`<p class="leg">${LEGENDAS[k]}</p>`:"";
+function video(p){const v=p.video;if(!v)return"";
+ if(v.arquivo)return `<div class="video filme"><video src="img/${v.arquivo}.mp4" poster="img/${v.capa}.jpg" controls playsinline preload="none" aria-label="Vídeo: ${p.nome}"></video>${legV(v.arquivo+".mp4")}</div>`;
+ const link=v.youtube?`https://www.youtube.com/watch?v=${v.youtube}`:`https://drive.google.com/file/d/${v.drive}/view`;
+ const src=v.youtube?`https://www.youtube-nocookie.com/embed/${v.youtube}`:`https://drive.google.com/file/d/${v.drive}/preview`;
+ return `<div class="video${v.pe?" pe":""}">${location.protocol.startsWith("http")?`<iframe src="${src}" title="Vídeo: ${p.nome}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:""}${legV(v.youtube||v.drive)}<a class="botao" href="${link}" target="_blank" rel="noopener">Abrir o vídeo</a></div>`}
+// Legendas ditadas pelo número em escolha/legendas.html. Chave: arquivo sem .jpg (gif e mp4 com o final) ou código do vídeo.
+const LEGENDAS={
+"v4wYnxjintQ":"Clipe completo",
+"grava-2":"Logo","grava-3":"Logo e aplicações","grava-4":"Aplicações","bravarda-1":"Logo","skycaravan-1":"Key art","ocdjp6RXKtU":"Trailer de Sky Caravan","rua-1":"Menu do jogo","rua-2":"Habitantes da Rua","fronteira-1":"Página inteira","fronteira-2":"Concept art","fronteira-3":"Testes de cor e textura","x4r_wI2ScVU":"Projeto completo em vídeo","rua-3":"Ícones de comida","rua-4":"Vendedores","rua-trailer.mp4":"Trailer do Rua","shock-1":"Batalha Relâmpago: posts","shock-2":"Batalha Relâmpago: vencedor",
+"1FOg8Yzun87wtCMB-Su4ItBSkj8RxniMT":"Abertura e encerramento dos vídeos do Coletivo GRAVA",
+"bravarda.mp4":"Vídeo de motion da marca do Studio Bravarda",
+"vidabela-capa":"Capa do álbum, feita em parceria com Lenita Balbino, artista de gravura"
+};
+const comLegenda=(k,h)=>LEGENDAS[k]?`<figure class="item">${h}<figcaption>${LEGENDAS[k]}</figcaption></figure>`:h;
+const loops=p=>`<div class="loops">${p.loops.map(n=>comLegenda(n+".mp4",`<video src="img/${n}.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>`)).join("")}</div>`;
+// Nomes e textos traduzidos do ArtStation: [nome, texto]
+const OBRAS={perseguicao:["Perseguição de carros","Perseguição de carros cyberpunk"],monstro:["Invasão alienígena","Invasão de robôs alienígenas, sei lá"],dino:["Emboscada do dinossauro"],estrada:["Portão de Lugar Nenhum"],fada:["Zelda: Breath of the Wild","Fan art de Zelda: Breath of the Wild"],campo:["Furão samurai contra urso ronin","Só uma batalha entre um furão e um urso."],
+sobrevivente:["Sobrevivente 1"],patinadora:["Sobrevivente 2"],machado:["Sobrevivente 3"],
+eclipse:["Ser cósmico + cavaleiro + selvagem + alado + cachimbo + instrumento"],sapo:["Anfíbio + herói + pequenino + energético + espinhos + cabeção"],mago:["Monge + vampiro + sanguinário + misterioso + máscara + tatuagem"],
+rei:["Espírito de vingança"],astronauta:["Fuga alienígena"],fera:["Um trabalho bem feito"],
+moto:["Dois caras numa moto"],ets:["Pequenos ETzinhos"],voando:["Bola mais um pra mim"],
+armadura:["T-60"],exploradora:["Lucy"],pistoleiro:["Ghoul"],hellboy:["Hellboy nº 1"],mergulhador:["Abe Sapien"],demonio:["Hellboy nº 2"],shinobi:["Sekiro"],macaco:["Macaco Guardião"],lanceiro:["Isshin, o Santo da Espada"],guerreira:["Malenia, Lâmina de Miquella"],"fera-espadas":["General Radahn"],espadao:["Striga (minha personagem de força)"]};
+// Comentários dos seguidores que viraram desenho: [nome, comentário como foi escrito]. Fotos em img/seguidores.
+const COMENTARIOS={esfinge:["Juni-arts","ficou incrível 💖, pode fazer uma esfinge Mandrake tomando refrigerante e de bota alta com uma espécie de espada ancestral? 😟 kkkk"],
+cavalo:["trashtrap_creations","faz um homem musculoso com cabeça de cavalo que anda de patins e tem calças boca de sino"],
+crocodilo:["theus_editz🐸","faz um jacaré com moicano cachado com asas com um pés de bola de futebol e um jarruto na boca e um short de praia"],
+paladino:["danihellart","Esculachou, agora faz um elemental de pizza paladino do colesterol 😛"],
+guaxinim:["conradordr","nao tenho maturidade para comentar serio<br><br>mas recomendo veementemente que voce desenhe um guaxinim espadachim numa moto<br>sendo que a espada é uma cenoura<br><br>e topeira gritando no fundo: que cenouras parrudas"]};
+const comentario=n=>COMENTARIOS[n]?`<blockquote class="pedido"><img src="img/seguidores/${n}.png" width="56" height="56" alt=""><p><strong>${COMENTARIOS[n][0]}</strong>${COMENTARIOS[n][1]}</p></blockquote>`:"";
+const legenda=(nome,texto)=>nome?`<figcaption>${nome}${texto?`<span>${texto}</span>`:""}</figcaption>`:"";
+// Cada trio e cada composição abre como um projeto. Sem nome próprio, as obras do grupo abrem juntas.
+const CIRCULOS={"fallout":["exploradora",60,3,2],"hellboy":["hellboy",50,2,2],"sekiro":["shinobi",44,2,2],"elden-ring":["guerreira",54,0,2],"apocalipse-zumbi":["patinadora",62,0,2],"desafios":["sapo",48,5,1.5],"ideias-dos-seguidores":["cavalo",40,0,2],"perseguicao":["perseguicao",36,50,1],"monstro":["monstro",50,50,1],"dino":["dino",4.27,0,1.26],"estrada":["estrada",80,50,1],"fada":["fada",50,50,1],"campo":["campo",78,50,1],"rei":["rei",92,6,1.6],"astronauta":["astronauta",25,38,1.5],"fera":["fera",66,30,1.8],"moto":["moto",50,50,1],"ets":["ets",50,50,1],"voando":["voando",50,50,1]};
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ /g,"-");
+const SERIES=PROJETOS.find(p=>p.grupos).grupos.flatMap(g=>{if(g.trios)return g.trios.map(q=>({id:slug(q.nome),nome:q.nome,texto:q.fala||q.texto,imgs:q.imgs,personagens:true}));
+ const sem=g.imgs.filter(n=>!OBRAS[n]);
+ return [...g.imgs.filter(n=>OBRAS[n]).map(n=>({id:n,nome:OBRAS[n][0],texto:OBRAS[n][1],imgs:[n],processo:(g.videos||[]).includes(n)})),...(sem.length?[{id:slug(g.nome),nome:g.nome,imgs:sem}]:[])]}).map(s=>({...s,circulo:CIRCULOS[s.id]}));
+const serieDe=n=>SERIES.find(s=>s.imgs.includes(n));
+// Corte de cada personagem na thumb: [zoom, centro em % da largura, topo em %]
+const CORTE={armadura:[1.3,50,0],exploradora:[1.35,55,0],pistoleiro:[1.35,42,0],hellboy:[1.35,50,0],mergulhador:[1.35,50,0],demonio:[1.35,42,0],sobrevivente:[1.35,48,0],patinadora:[1.35,47,0],machado:[1.35,50,0],shinobi:[1.35,47,0],macaco:[1,60,6],lanceiro:[1.3,42,0],guerreira:[1.35,52,0],"fera-espadas":[1.2,42,0],espadao:[1.3,60,0],mago:[1.35,50,0],eclipse:[1.2,45,0],sapo:[1.2,48,0],esfinge:[1.35,48,0],cavalo:[1.35,45,0],crocodilo:[1.1,32,0],paladino:[1.35,50,0],guaxinim:[1.2,58,0]};
+const trios=g=>`<div class="trios">${g.trios.map((q,j)=>`<figure class="trio${q.largo?" cinco":""}"><a class="tiras" href="#/serie/${slug(q.nome)}" aria-label="${q.nome}">${q.imgs.map((n,k)=>{const [z,x,y]=CORTE[n],e=`style="height:${z*100}%;top:${y}%;transform:translateX(-${x}%)" loading="lazy" alt=""`;return `<span class="tira"><img src="img/trios/${n}.png" ${e}></span>`}).join("")}</a>${legenda(q.nome,q.texto)}</figure>`).join("")}</div>`;
+// Elenco: [nome, largura da imagem (altura 1300), centro do rosto em %]. A tira abre e mostra o personagem inteiro.
+const elenco=q=>`<div class="elenco">${q.elenco.map(([n,w,c])=>`<button type="button" aria-label="${n}" style="--r:${w/1300};--c:${-c}%"><img src="img/skycaravan-elenco/${n.toLowerCase()}.jpg" width="${w}" height="1300" alt="" loading="lazy"></button>`).join("")}</div>`;
+const partes=p=>p.partes.map(q=>`<section class="grupo"><h2>${q.nome}</h2>${q.elenco?elenco(q):`<div class="${q.classe||"faixa-unica"}">${q.imgs.map((n,k)=>comLegenda(n.replace(".jpg",""),`<img src="img/${n}" alt="${p.nome}, ${q.nome}, imagem ${k+1}" loading="lazy">`)).join("")}</div>`}</section>`).join("");
+const nomeDe=id=>PROJETOS.find(p=>p.id===id).nome;
+// Home: as capas que passam em cada área. Terminou em .mp4 é vídeo. Os arquivos ficam em img/capas.
+const a=(...n)=>n.map(k=>`vidabela-a${k}.mp4`);
+const VITRINE={
+design:["grava-1","shock-1","bravarda-1","grava-2","nina-1","bravarda-3","grava-4","shock-2","bravarda-2","grava-3","bravarda-4"],
+ilustracao:["sapo","moto","skycaravan-1","dino","perseguicao","guerreira","astronauta","crocodilo","estrada","rei","esfinge","nina-1","fada","voando","paladino","monstro","fera","rua-2","campo","hellboy","fronteira-3","cavalo","exploradora","mago","guaxinim"],
+animacao:[...a(7),"rua.mp4",...a(0),"skycaravan-1",...a(1),"fronteira-1","bravarda.mp4",...a(3,5,8),"monstro.mp4",...a(11,9,13),"vidabela-capa",...a(12,4,2,6,10),"fronteira-3"]};
+const POR_FILA=5;
+const muro=t=>{const l=VITRINE[t],peca=n=>n.endsWith(".mp4")?`<video src="img/capas/${n}" muted loop playsinline preload="metadata"></video>`:`<img src="img/capas/${n}.jpg" width="440" height="440" alt="">`;
+ return `<div class="muro" aria-hidden="true">${[0,1,2,3].map(f=>{const h=Array.from({length:POR_FILA},(_,k)=>peca(l[(f*POR_FILA+k)%l.length])).join("");return `<div class="fila">${h+h}</div>`}).join("")}</div>`};
+const FALA=`<div class="fala"><p>Meu nome é João Pedro Figueiredo, mas pode me chamar de Jão. Sou designer com experiência nas áreas de <strong>Design</strong>, <strong>Ilustração</strong>, <strong>Animação</strong> e <strong>Edição de Vídeo</strong>.</p><p>Minha maior força está na criatividade e na capacidade de transformar ideias em soluções visuais impactantes. Estou sempre em busca de novos desafios e pronto para agregar valor e originalidade ao seu projeto.</p></div>`;
+const paginas={
+home:()=>`<section class="capa">${img("monstro","Ilustração de um monstro mecânico gigante em uma cidade destruída",'fetchpriority="high"')}<h1><img src="img/logo-branco.png" alt="Jão"></h1></section>
+<div class="portas">${Object.keys(VITRINE).map(t=>`<a class="porta ${t}" href="#/portfolio/${t}">${muro(t)}<h2>${TIPOS[t]}</h2></a>`).join("")}</div>
+<section class="sobre resumo">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h2>Sobre o João</h2>${FALA}<p><a class="mais" href="#/sobre">Ver experiência e formação</a></p></div></section>`,sobre:()=>`<section class="sobre">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h1>João Pedro Figueiredo</h1>
+${FALA}
+<div class="dados"><section><h2>Experiência</h2><dl><dt>2019 – Presente</dt><dd>Designer Freelancer</dd><dt>2020 – 2026</dt><dd>Designer/Artista no Studio Bravarda</dd><dt>2019 – 2020</dt><dd>Designer na Shock Games</dd></dl></section>
+<section><h2>Educação</h2><dl><dt>2014 – 2019</dt><dd>Graduado em Design de Mídias Digitais, Pontifícia Universidade Católica do Rio de Janeiro</dd></dl></section>
+<section><h2>Habilidades</h2><p>Photoshop, Illustrator, Premiere e DaVinci Resolve</p></section></div></div></section>`,
+portfolio:t=>t?secao(t,"h1"):`<h1 style="position:absolute;left:-9999px">Portfólio</h1>`+Object.keys(TIPOS).map(k=>secao(k,"h2")).join(""),
+projeto:id=>{const i=PROJETOS.findIndex(p=>p.id===id),p=PROJETOS[i],x=PROJETOS[(i+1)%PROJETOS.length];
+ const corpo=p.grupos?`<div class="atalhos">${p.grupos.map((g,k)=>`<button type="button" data-vai="${k}">${g.nome}</button>`).join("")}</div>`+p.grupos.map((g,j)=>`<section class="grupo" id="grupo${j}"><h2>${g.nome}</h2>${g.trios?trios(g):`<div class="mural ${g.classe||""}">${g.imgs.map((n,k)=>`<figure class="obra${LARGAS.includes(n)?" larga":""}${LARGAS.includes(n)&&!(g.videos||[]).includes(n)?" inteira":""}"><a class="peca" href="#/serie/${serieDe(n).id}" aria-label="${OBRAS[n]?OBRAS[n][0]:g.nome+", ilustração "+(k+1)}">${img(n,"",'loading="lazy"')}</a>${legenda(...(OBRAS[n]||[]))}</figure>${(g.videos||[]).includes(n)?`<div class="obra larga ao-lado"><video src="img/${n}.mp4" poster="img/${n}.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo de ${OBRAS[n][0]}, do esboço ao final"></video></div>`:""}`).join("")}</div>`}</section>`).join("")
+ :`<div class="pilha">${p.imgs.map((n,k)=>comLegenda(n,img(n,`${p.nome}, imagem ${k+1}`,`${(DIM[n]||[4,3])[1]>=(DIM[n]||[4,3])[0]?'class="alto"':""}${k?' loading="lazy"':""}`))).join("")}</div>`;
+ return `<article class="projeto ${p.tipos[0]}"><header>${redondo(p.circulo||[p.capa].concat((p.foco||"50% 50%").split(" ").map(parseFloat),1))}<div class="resumo"><div class="tipos">${p.tipos.map(t=>`<a href="#/portfolio/${t}">${TIPOS[t]}</a>`).join("")}</div><h1 class="cor">${p.nome}</h1>${p.texto?`<p class="fala">${p.texto}</p>`:""}</div></header>${p.loops?video(p)+loops(p)+corpo:corpo+video(p)}${p.partes?partes(p):""}<div class="volta"><a href="#/portfolio">Todos os projetos</a><a href="#/projeto/${x.id}">Próximo: ${x.nome}</a></div></article>`},
+serie:id=>{const i=SERIES.findIndex(s=>s.id===id),s=SERIES[i],x=SERIES[(i+1)%SERIES.length],n=s.imgs[0],e=etapas(n).slice(1);
+ const corpo=s.personagens?s.imgs.map(n=>`<figure class="ficha">${comentario(n)}<div>${etapas(n).map((k,j)=>img(k,(OBRAS[n]?OBRAS[n][0]:"Personagem de "+s.nome)+(j?", esboço":""),'loading="lazy"')).join("")}</div>${legenda(...(OBRAS[n]||[]))}</figure>`).join("")
+ :s.imgs.map((n,k)=>img(n,s.imgs.length>1?`${s.nome}, imagem ${k+1}`:s.nome,DIM[n][1]>=DIM[n][0]?'class="alto"':"")).join("")+(s.imgs.length<2&&e.length?`<div class="etapas">${e.map((k,j)=>img(k,`${s.nome}, etapa ${j+1}`,'loading="lazy"')).join("")}</div>`:"")+(s.processo?`<div class="processo"><video src="img/${n}.mp4" poster="img/${n}.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo da ilustração, do esboço ao final"></video></div>`:"");
+ return `<article class="projeto ilustracao"><header>${redondo(s.circulo)}<div class="resumo"><div class="tipos"><a href="#/projeto/autorais">Ilustrações autorais</a></div><h1>${s.nome}</h1>${s.texto?`<p class="fala">${s.texto}</p>`:""}</div></header><div class="pilha">${corpo}</div><div class="volta"><a href="#/projeto/autorais">Todas as ilustrações</a><a href="#/serie/${x.id}">Próximo: ${x.nome}</a></div></article>`},
+contatos:()=>`<section class="contato"><div><h1>Contatos</h1><ul><li><span>E-mail</span><a href="mailto:joaofiga123@gmail.com">joaofiga123@gmail.com</a></li><li><span>Instagram</span><a href="https://www.instagram.com/artdujao/" target="_blank" rel="noopener">@artdujao</a></li><li><span>ArtStation</span><a href="https://www.artstation.com/joaofiga123" target="_blank" rel="noopener">joaofiga123</a></li></ul></div>${img("cavalo","Ilustração de um cavalo de patins com camisa roxa")}</section>`
+};
+function menu(v){topo.classList.toggle("aberto",v);abre.setAttribute("aria-expanded",v)}
+abre.onclick=()=>menu(!topo.classList.contains("aberto"));
+let primeira=true,antes="";
+function rota(){
+ let [a="home",b]=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+ if(!Object.hasOwn(paginas,a)||(a==="projeto"&&!PROJETOS.some(p=>p.id===b))||(a==="serie"&&!SERIES.some(s=>s.id===b)))a="home";
+ if(a==="portfolio"&&!Object.hasOwn(TIPOS,b||""))b="";
+ vitrines.forEach(f=>f());
+ tela.innerHTML=paginas[a](b);
+ vitrines=[...tela.querySelectorAll(".porta")].map(vitrine);vitrines.push(giraCapa(),tocaLoops());
+ const nome={home:"",sobre:"Sobre o João",portfolio:TIPOS[b]||"Portfólio",contatos:"Contatos",serie:(SERIES.find(s=>s.id===b)||{}).nome,projeto:(PROJETOS.find(p=>p.id===b)||{}).nome}[a];
+ document.title=nome?nome+" | Jão":"Jão | Design, ilustração e animação";
+ const alvo={home:"#/",sobre:"#/sobre",portfolio:"#/portfolio",projeto:"#/portfolio",serie:"#/portfolio",contatos:"#/contatos"}[a];
+ document.querySelectorAll(".menu a").forEach(l=>{const h=l.getAttribute("href");(h===alvo||h==="#/portfolio/"+b)?l.setAttribute("aria-current",h===alvo&&(a==="projeto"||a==="serie")?"true":"page"):l.removeAttribute("aria-current")});
+ // Ao voltar para as ilustrações, para na obra que estava aberta
+ const volta=b==="autorais"&&antes&&tela.querySelector(`a[href="#/serie/${antes}"]`);antes=a==="serie"?b:"";
+ menu(false);volta?volta.scrollIntoView({block:"center"}):scrollTo(0,0);if(!primeira)tela.focus({preventScroll:true});primeira=false}
+addEventListener("hashchange",rota);
+
+const calmo=matchMedia("(prefers-reduced-motion:reduce)"),temMouse=matchMedia("(hover:hover)");
+/* Imagens que passam na capa: [imagem, enquadramento no celular] */
+const CAPAS=[["monstro","52% 50%"],["dino","12% 50%"],["estrada","80% 50%"],["fada","50% 50%"],["campo","78% 50%"]];
+function giraCapa(){const c=tela.querySelector(".capa");if(!c||calmo.matches)return()=>{};
+ const base=c.querySelector("img");let k=0,timer=0,vivo=true;
+ const agenda=()=>{timer=setTimeout(passa,5000)};
+ function passa(){if(!vivo)return;if(document.hidden)return agenda();
+  const n=(k+1)%CAPAS.length,el=document.createElement("img");el.className="slide";el.alt="";el.src=`img/${CAPAS[n][0]}.jpg`;
+  if(innerWidth<=820)el.style.objectPosition=CAPAS[n][1];
+  el.decode().then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");base.after(el);velhas.forEach(o=>c.insertBefore(o,el));void el.offsetWidth;el.classList.add("on");
+   k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),1500);agenda()},()=>{k=n;if(vivo)agenda()})}
+ agenda();return()=>{vivo=false;clearTimeout(timer)}}
+/* Os vídeos em loop só tocam enquanto aparecem na tela */
+function tocaLoops(){const l=tela.querySelectorAll(".loops video,.processo video,.ao-lado video,.cartao video,.redondo video");if(!l.length||calmo.matches)return()=>{};
+ const olho=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.muted=true;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.1});l.forEach(v=>olho.observe(v));return()=>olho.disconnect()}
+let vitrines=[];
+/* As fileiras andam com o mouse em cima (ou, no celular, quando a categoria aparece na tela). Só tocam os vídeos visíveis. */
+function vitrine(sec){
+ if(calmo.matches)return()=>{};
+ const videos=[...sec.querySelectorAll("video")],visiveis=new Set();let viva=false;
+ const toca=v=>{v.muted=true;v.play().catch(()=>{})};
+ const olhoV=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){visiveis.add(e.target);if(viva)toca(e.target)}else{visiveis.delete(e.target);e.target.pause()}}),{root:sec});videos.forEach(v=>olhoV.observe(v));
+ const liga=()=>{viva=true;sec.classList.add("viva");visiveis.forEach(toca)};
+ const desliga=()=>{viva=false;sec.classList.remove("viva");videos.forEach(v=>v.pause())};
+ const fim=()=>{olhoV.disconnect();desliga()};
+ if(temMouse.matches){sec.addEventListener("mouseenter",liga);sec.addEventListener("mouseleave",desliga);sec.addEventListener("focus",liga);sec.addEventListener("blur",()=>{if(!sec.matches(":hover"))desliga()});return fim}
+ const olho=new IntersectionObserver(([e])=>e.isIntersecting?liga():desliga(),{threshold:.5});olho.observe(sec);return()=>{olho.disconnect();fim()};
+}
+
+tela.addEventListener("click",e=>{const v=e.target.closest("[data-vai]");if(v){$("#grupo"+v.dataset.vai).scrollIntoView({behavior:calmo.matches?"auto":"smooth"})}});
+rota();
+</script>
+</body>
+</html>
