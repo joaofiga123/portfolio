@@ -54,8 +54,8 @@ main{flex:1}
 main:focus{outline:none}
 .capa{position:relative;background:#111;overflow:hidden}
 .capa>img{width:100%;height:calc(100vh - 88px);min-height:420px;object-fit:cover}
-.capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.capa>.slide.on{opacity:1}
-.capa>img{animation:passeia 8s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(-3.4%)}to{transform:scale(1.08) translateX(3.4%)}}
+.capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease-in-out}.capa>.slide.on{opacity:1}
+.capa>img{animation:passeia 13s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(-3.4%)}to{transform:scale(1.08) translateX(3.4%)}}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
 .capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
 .capa h1 .assina{display:block;width:clamp(186px,26.8vw,412px)}
@@ -403,8 +403,8 @@ function giraCapa(){const c=tela.querySelector(".capa");if(!c||calmo.matches)ret
  function passa(){if(!vivo)return;if(document.hidden)return agenda();
   const n=(k+1)%CAPAS.length,el=document.createElement("img");el.className="slide";el.alt="";el.src=`img/${CAPAS[n][0]}.jpg`;
   if(innerWidth<=820)el.style.objectPosition=CAPAS[n][1];
-  el.decode().then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");base.after(el);velhas.forEach(o=>c.insertBefore(o,el));void el.offsetWidth;el.classList.add("on");
-   k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),1500);agenda()},()=>{k=n;if(vivo)agenda()})}
+  el.decode().then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");(velhas.length?velhas[velhas.length-1]:base).after(el);void el.offsetWidth;el.classList.add("on");
+   k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),2400);agenda()},()=>{k=n;if(vivo)agenda()})}
  agenda();return()=>{vivo=false;clearTimeout(timer)}}
 /* Os vídeos em loop só tocam enquanto aparecem na tela */
 function tocaLoops(){const l=tela.querySelectorAll(".loops video,.fileira video,.cartao video,.redondo video");if(!l.length||calmo.matches)return()=>{};
