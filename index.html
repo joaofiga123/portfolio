@@ -134,7 +134,7 @@ main:focus{outline:none}
 @media(hover:hover){.peca:hover img{scale:1.05}}
 .larga{column-span:all}
 .galeria{margin:0 0 clamp(20px,2.6vw,40px);min-width:0;grid-column:1/-1}
-.grande{background:#111;overflow:hidden}.grande>*{display:block;width:100%;height:100%;object-fit:contain}
+.grande{background:#111;overflow:hidden}.grande>*{display:block;width:100%;height:100%;object-fit:contain}.grande>video{object-fit:cover}
 .fileira{--g:clamp(8px,.9vw,14px);display:flex;justify-content:center;gap:var(--g);margin-top:var(--g)}
 .fileira button{flex:none;width:calc((100% - 4*var(--g))/5);aspect-ratio:2.2;position:relative;padding:0;border:0;background:#111;overflow:hidden;cursor:pointer}
 .fileira button>*{display:block;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .25s}.fileira button:hover>*,.fileira button[aria-pressed=true]>*{opacity:1}
