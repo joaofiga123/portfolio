@@ -53,7 +53,10 @@ p{margin:0}
 main{flex:1}
 main:focus{outline:none}
 .capa{position:relative;background:#111;overflow:hidden}
-.capa>img{width:100%;height:calc(100vh - 88px);min-height:420px;object-fit:cover}
+.capa>.planos:not(.slide){position:relative;height:calc(100vh - 88px);min-height:420px}
+.planos:not(.slide){opacity:0;transition:opacity .7s ease}.planos.pronto{opacity:1}.planos{overflow:hidden}.planos>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit;animation:plano 13s linear both;will-change:transform}
+@keyframes plano{from{transform:translateX(calc(var(--d)*-1)) scale(1.1)}to{transform:translateX(var(--d)) scale(1.1)}}
+.capa>img{width:100%;height:100%;object-fit:cover}
 .capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease-in-out}.capa>.slide.on{opacity:1}
 .capa>img{animation:passeia 13s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(-3.4%)}to{transform:scale(1.08) translateX(3.4%)}}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
@@ -203,7 +206,7 @@ body{font-size:17px}
 .redes{gap:14px;padding:14px 0 8px}.redes a{width:44px;height:44px}.redes svg{width:21px;height:21px}
 .sub{position:static;visibility:visible;opacity:1;padding:0 0 0 20px}
 .sub a{font-size:16px;padding:10px 0}
-.capa>img{height:72vh;object-position:52% 50%}
+.capa>.planos:not(.slide){height:72vh}.planos{object-position:52% 50%}
 .portas,.sobre,.contato{grid-template-columns:minmax(0,1fr)}
 .porta{aspect-ratio:1}
 .cartao,.cartao.largo,.g2 .cartao:not(.largo){grid-column:span 6}
@@ -227,7 +230,7 @@ body{font-size:17px}
 .fecha{top:12px;right:clamp(12px,1.6vw,24px);font:400 32px/1 var(--texto)}
 .seta{top:50%;translate:0 -50%;right:clamp(8px,1.6vw,24px)}.seta::before{content:"";width:12px;height:12px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;translate:-2px}.seta[data-anda="-1"]{right:auto;left:clamp(8px,1.6vw,24px)}.seta[data-anda="-1"]::before{rotate:-135deg;translate:2px}
 @media(max-width:820px){.visor{padding-inline:10px}.visor .grande>*{max-height:62vh}.seta{top:auto;bottom:14px;translate:none}.visor{padding-bottom:76px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.capa>img{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.capa>img,.planos>img{animation:none}}
 </style>
 </head>
 <body>
@@ -350,7 +353,7 @@ const muro=t=>{const l=VITRINE[t],peca=n=>n.endsWith(".mp4")?`<video src="img/ca
  return `<div class="muro" aria-hidden="true">${[0,1,2,3].map(f=>{const h=Array.from({length:POR_FILA},(_,k)=>peca(l[(f*POR_FILA+k)%l.length])).join("");return `<div class="fila">${h+h}</div>`}).join("")}</div>`};
 const FALA=`<div class="fala"><p>Meu nome é João Pedro Figueiredo, mas pode me chamar de Jão. Sou designer com experiência nas áreas de <strong>Design</strong>, <strong>Ilustração</strong>, <strong>Animação</strong> e <strong>Edição de Vídeo</strong>.</p><p>Minha maior força está na criatividade e na capacidade de transformar ideias em soluções visuais impactantes. Estou sempre em busca de novos desafios e pronto para agregar valor e originalidade ao seu projeto.</p></div>`;
 const paginas={
-home:()=>`<section class="capa">${img("monstro","Ilustração de um monstro mecânico gigante em uma cidade destruída",'fetchpriority="high"')}<h1><canvas class="assina" width="720" height="289" role="img" aria-label="Jão"></canvas></h1></section>
+home:()=>`<section class="capa"><div class="planos">${planos("monstro")}</div><h1><canvas class="assina" width="720" height="289" role="img" aria-label="Jão"></canvas></h1></section>
 <div class="portas">${Object.keys(VITRINE).map(t=>`<a class="porta ${t}" href="#/portfolio/${t}">${muro(t)}<h2>${TIPOS[t]}</h2></a>`).join("")}</div>
 <section class="sobre resumo">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h2>Sobre o João</h2>${FALA}<p><a class="mais" href="#/sobre">Ver experiência e formação</a></p></div></section>`,sobre:()=>`<section class="sobre">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h1>João Pedro Figueiredo</h1>
 ${FALA}
@@ -397,13 +400,18 @@ document.querySelector('.menu a[href="#/portfolio"]').addEventListener("click",(
 const calmo=matchMedia("(prefers-reduced-motion:reduce)"),temMouse=matchMedia("(hover:hover)");
 /* Imagens que passam na capa: [imagem, enquadramento no celular] */
 const CAPAS=[["monstro","52% 50%"],["dino","12% 50%"],["estrada","80% 50%"],["fada","50% 50%"],["campo","78% 50%"]];
-function giraCapa(){const c=tela.querySelector(".capa");if(!c||calmo.matches)return()=>{};
- const base=c.querySelector("img");let k=0,timer=0,vivo=true;
+/* Paralaxe: planos separados do PSD, do fundo para a frente, e quanto cada um anda */
+const PLANOS={monstro:["Ilustração de um monstro mecânico gigante em uma cidade destruída",[.5,1.3,2.3,3.7]]};
+function planos(n){const [alt,d]=PLANOS[n];return d.map((x,i)=>`<img src="img/planos/${n}-${i+1}.webp" alt="${i?"":alt}" style="--d:${x}%"${i?"":' fetchpriority="high"'}>`).join("")}
+function giraCapa(){const c=tela.querySelector(".capa");if(c){const b=c.querySelector(".planos");Promise.allSettled([...b.children].map(i=>i.decode())).then(()=>b.classList.add("pronto"))}
+ if(!c||calmo.matches)return()=>{};
+ const base=c.querySelector(".planos");let k=0,timer=0,vivo=true;
  const agenda=()=>{timer=setTimeout(passa,5000)};
  function passa(){if(!vivo)return;if(document.hidden)return agenda();
-  const n=(k+1)%CAPAS.length,el=document.createElement("img");el.className="slide";el.alt="";el.src=`img/${CAPAS[n][0]}.jpg`;
+  const n=(k+1)%CAPAS.length,nome=CAPAS[n][0],el=document.createElement(PLANOS[nome]?"div":"img");el.className="slide";
+  if(PLANOS[nome]){el.className="slide planos";el.innerHTML=planos(nome);el.setAttribute("aria-hidden","true")}else{el.alt="";el.src=`img/${nome}.jpg`}
   if(innerWidth<=820)el.style.objectPosition=CAPAS[n][1];
-  el.decode().then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");(velhas.length?velhas[velhas.length-1]:base).after(el);void el.offsetWidth;el.classList.add("on");
+  Promise.all((PLANOS[nome]?[...el.children]:[el]).map(i=>i.decode())).then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");(velhas.length?velhas[velhas.length-1]:base).after(el);void el.offsetWidth;el.classList.add("on");
    k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),2400);agenda()},()=>{k=n;if(vivo)agenda()})}
  agenda();return()=>{vivo=false;clearTimeout(timer)}}
 /* Os vídeos em loop só tocam enquanto aparecem na tela */
