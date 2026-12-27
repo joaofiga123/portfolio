@@ -55,6 +55,7 @@ main:focus{outline:none}
 .capa{position:relative;background:#111;overflow:hidden}
 .capa>img{width:100%;height:calc(100vh - 88px);min-height:420px;object-fit:cover}
 .capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.capa>.slide.on{opacity:1}
+.capa>img{animation:passeia 8s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(-3.4%)}to{transform:scale(1.08) translateX(3.4%)}}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
 .capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
 .capa h1 .assina{display:block;width:clamp(186px,26.8vw,412px)}
@@ -226,7 +227,7 @@ body{font-size:17px}
 .fecha{top:12px;right:clamp(12px,1.6vw,24px);font:400 32px/1 var(--texto)}
 .seta{top:50%;translate:0 -50%;right:clamp(8px,1.6vw,24px)}.seta::before{content:"";width:12px;height:12px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;translate:-2px}.seta[data-anda="-1"]{right:auto;left:clamp(8px,1.6vw,24px)}.seta[data-anda="-1"]::before{rotate:-135deg;translate:2px}
 @media(max-width:820px){.visor{padding-inline:10px}.visor .grande>*{max-height:62vh}.seta{top:auto;bottom:14px;translate:none}.visor{padding-bottom:76px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.capa>img{animation:none}}
 </style>
 </head>
 <body>
