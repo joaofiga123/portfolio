@@ -60,6 +60,7 @@ main:focus{outline:none}
 .capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease-in-out}.capa>.slide.on{opacity:1}
 .capa>img{animation:passeia 13s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(3.4%)}to{transform:scale(1.08) translateX(-3.4%)}}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.capa::after{content:"";position:absolute;inset:auto 0 0;height:46%;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.34) 38%,rgba(0,0,0,.1) 74%,transparent)}
 .capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
 .capa h1 .assina{display:block;width:clamp(186px,26.8vw,412px)}
 .portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;background:var(--papel)}
@@ -204,7 +205,7 @@ body{font-size:17px}
 .redes{gap:14px;padding:14px 0 8px}.redes a{width:44px;height:44px}.redes svg{width:21px;height:21px}
 .sub{position:static;visibility:visible;opacity:1;padding:0 0 0 20px}
 .sub a{font-size:16px;padding:10px 0}
-.capa>.planos:not(.slide){height:72vh}.planos{object-position:52% 50%}
+.capa>.planos:not(.slide){height:72vh}.planos{object-position:55% 50%}.capa h1{bottom:14px}.capa h1 .assina{width:160px;margin-left:auto}
 .portas,.sobre,.contato{grid-template-columns:minmax(0,1fr)}
 .porta{aspect-ratio:1}
 .cartao,.cartao.largo,.g2 .cartao:not(.largo){grid-column:span 6}
@@ -228,6 +229,9 @@ body{font-size:17px}
 .fecha{top:12px;right:clamp(12px,1.6vw,24px);font:400 32px/1 var(--texto)}
 .seta{top:50%;translate:0 -50%;right:clamp(8px,1.6vw,24px)}.seta::before{content:"";width:12px;height:12px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;translate:-2px}.seta[data-anda="-1"]{right:auto;left:clamp(8px,1.6vw,24px)}.seta[data-anda="-1"]::before{rotate:-135deg;translate:2px}
 @media(max-width:820px){.visor{padding-inline:10px}.visor .grande>*{max-height:62vh}.seta{top:auto;bottom:14px;translate:none}.visor{padding-bottom:76px}}
+/* Celular em pé: a arte inteira anda por trás da tela, com três vezes mais movimento */
+@media(max-width:820px) and (orientation:portrait){.planos>img{--a:calc(max(72vh,420px)*1.1);--l:calc(var(--a)*var(--r));inset:auto;top:-5%;left:clamp(calc(112vw - var(--l)),calc(50vw - var(--l)*var(--c)),-12vw);width:var(--l);max-width:none;height:var(--a);animation-name:plano-cel}}
+@keyframes plano-cel{from{transform:translateX(var(--v))}to{transform:translateX(calc(var(--v)*-1))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.capa>img,.planos>img{animation:none}}
 </style>
 </head>
@@ -396,10 +400,10 @@ document.querySelector('.menu a[href="#/portfolio"]').addEventListener("click",(
 
 const calmo=matchMedia("(prefers-reduced-motion:reduce)"),temMouse=matchMedia("(hover:hover)");
 /* Imagens que passam na capa: [imagem, enquadramento no celular] */
-const CAPAS=[["monstro","52% 50%"],["dino","12% 50%"],["estrada","80% 50%"],["fada","50% 50%"],["campo","78% 50%"]];
-/* Paralaxe: planos separados do PSD, do fundo para a frente, e quanto cada um anda */
-const PLANOS={monstro:["Ilustração de um monstro mecânico gigante em uma cidade destruída",[.5,1.3,2.3,3.7]],dino:["",[.5,1.2,2.2,3.4]],fada:["",[.5,1.4,2,3.5]],estrada:["",[.5,1.3,2.3,3.7]],campo:["",[.5,1.2,2.1,3.6]]};
-function planos(n){const [alt,d]=PLANOS[n];return d.map((x,i)=>`<img src="img/planos/${n}-${i+1}.webp" alt="${i?"":alt}" style="--d:${x}%"${i?"":' fetchpriority="high"'}>`).join("")}
+const CAPAS=[["monstro","55% 50%"],["dino","2% 50%"],["estrada","54% 50%"],["fada","49% 50%"],["campo","25% 50%"]];
+/* Paralaxe: planos separados do PSD, do fundo para a frente, quanto cada um anda, e (no celular) o ponto da arte que fica no meio e a proporção dela */
+const PLANOS={monstro:["Ilustração de um monstro mecânico gigante em uma cidade destruída",[.5,1.3,2.3,3.7],.537,2.4],dino:["",[.5,1.2,2.2,3.4],.15,2.4],fada:["",[.5,1.4,2,3.5],.5,2.343],estrada:["",[.5,1.3,2.3,3.7],.53,2.4],campo:["",[.5,1.2,2.1,3.6],.33,1.989]};
+function planos(n){const [alt,d,c,r]=PLANOS[n];return d.map((x,i)=>`<img src="img/planos/${n}-${i+1}.webp" alt="${i?"":alt}" style="--d:${x}%;--v:${x*3}vw;--c:${c};--r:${r}"${i?"":' fetchpriority="high"'}>`).join("")}
 function giraCapa(){const c=tela.querySelector(".capa");if(c){const b=c.querySelector(".planos");Promise.allSettled([...b.children].map(i=>i.decode())).then(()=>b.classList.add("pronto"))}
  if(!c||calmo.matches)return()=>{};
  const base=c.querySelector(".planos");let k=0,timer=0,vivo=true;
@@ -407,7 +411,7 @@ function giraCapa(){const c=tela.querySelector(".capa");if(c){const b=c.querySel
  function passa(){if(!vivo)return;if(document.hidden)return agenda();
   const n=(k+1)%CAPAS.length,nome=CAPAS[n][0],el=document.createElement(PLANOS[nome]?"div":"img");el.className="slide";
   if(PLANOS[nome]){el.className="slide planos";el.innerHTML=planos(nome);el.setAttribute("aria-hidden","true")}else{el.alt="";el.src=`img/${nome}.jpg`}
-  if(innerWidth<=820||nome==="dino")el.style.objectPosition=CAPAS[n][1];
+  if(innerWidth<=820)el.style.objectPosition=CAPAS[n][1];else if(nome==="dino")el.style.objectPosition="12% 50%";
   Promise.all((PLANOS[nome]?[...el.children]:[el]).map(i=>i.decode())).then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");(velhas.length?velhas[velhas.length-1]:base).after(el);void el.offsetWidth;el.classList.add("on");
    k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),2400);agenda()},()=>{k=n;if(vivo)agenda()})}
  agenda();return()=>{vivo=false;clearTimeout(timer)}}
