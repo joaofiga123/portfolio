@@ -57,7 +57,7 @@ main:focus{outline:none}
 .capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.capa>.slide.on{opacity:1}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
 .capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
-.capa h1 img{width:clamp(180px,26vw,400px)}
+.capa h1 .assina{display:block;width:clamp(186px,26.8vw,412px)}
 .portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;background:var(--papel)}
 .porta{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;text-decoration:none;isolation:isolate;container-type:inline-size}
 .muro{position:absolute;left:-30cqw;top:50%;display:grid;gap:3cqw;transform:translateY(-50%) rotate(-20deg);transform-origin:80cqw 50%}
@@ -349,7 +349,7 @@ const muro=t=>{const l=VITRINE[t],peca=n=>n.endsWith(".mp4")?`<video src="img/ca
  return `<div class="muro" aria-hidden="true">${[0,1,2,3].map(f=>{const h=Array.from({length:POR_FILA},(_,k)=>peca(l[(f*POR_FILA+k)%l.length])).join("");return `<div class="fila">${h+h}</div>`}).join("")}</div>`};
 const FALA=`<div class="fala"><p>Meu nome é João Pedro Figueiredo, mas pode me chamar de Jão. Sou designer com experiência nas áreas de <strong>Design</strong>, <strong>Ilustração</strong>, <strong>Animação</strong> e <strong>Edição de Vídeo</strong>.</p><p>Minha maior força está na criatividade e na capacidade de transformar ideias em soluções visuais impactantes. Estou sempre em busca de novos desafios e pronto para agregar valor e originalidade ao seu projeto.</p></div>`;
 const paginas={
-home:()=>`<section class="capa">${img("monstro","Ilustração de um monstro mecânico gigante em uma cidade destruída",'fetchpriority="high"')}<h1><img src="img/logo-branco.png" alt="Jão"></h1></section>
+home:()=>`<section class="capa">${img("monstro","Ilustração de um monstro mecânico gigante em uma cidade destruída",'fetchpriority="high"')}<h1><canvas class="assina" width="720" height="289" role="img" aria-label="Jão"></canvas></h1></section>
 <div class="portas">${Object.keys(VITRINE).map(t=>`<a class="porta ${t}" href="#/portfolio/${t}">${muro(t)}<h2>${TIPOS[t]}</h2></a>`).join("")}</div>
 <section class="sobre resumo">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h2>Sobre o João</h2>${FALA}<p><a class="mais" href="#/sobre">Ver experiência e formação</a></p></div></section>`,sobre:()=>`<section class="sobre">${redondo(RETRATO,"Retrato de João Pedro Figueiredo")}<div class="conteudo"><h1>João Pedro Figueiredo</h1>
 ${FALA}
@@ -370,13 +370,17 @@ contatos:()=>`<section class="contato"><div><h1>Contatos</h1><ul><li><span>E-mai
 function menu(v){topo.classList.toggle("aberto",v);abre.setAttribute("aria-expanded",v)}
 abre.onclick=()=>menu(!topo.classList.contains("aberto"));
 let primeira=true,antes="";
+// Assinatura animada: toca uma vez e fica no último quadro (36 quadros de 720x289, 60 por segundo)
+const ASSINATURA=new Image();ASSINATURA.src="img/assinatura.png";
+function assina(){const c=tela.querySelector(".assina");if(!c)return;const g=c.getContext("2d"),q=n=>{g.clearRect(0,0,720,289);g.drawImage(ASSINATURA,n%6*720,Math.floor(n/6)*289,720,289,0,0,720,289)};
+ ASSINATURA.decode().then(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return q(35);let t0;const passo=t=>{if(!c.isConnected)return;t0??=t+350;const n=Math.min(35,Math.floor((t-t0)*.06));if(n>=0)q(n);if(n<35)requestAnimationFrame(passo)};requestAnimationFrame(passo)}).catch(()=>{const i=new Image();i.src="img/logo-branco.png";i.alt="Jão";i.className="assina";c.replaceWith(i)})}
 function rota(){
  let [a="home",b]=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
  if(!Object.hasOwn(paginas,a)||(a==="projeto"&&!PROJETOS.some(p=>p.id===b))||(a==="serie"&&!SERIES.some(s=>s.id===b)))a="home";
  if(a==="portfolio"&&!Object.hasOwn(TIPOS,b||""))b="";
  vitrines.forEach(f=>f());
  tela.innerHTML=paginas[a](b);tela.querySelectorAll(AMPLIA).forEach(el=>{if(el.matches("img")){el.tabIndex=0;el.setAttribute("role","button")}});
- vitrines=[...tela.querySelectorAll(".porta")].map(vitrine);vitrines.push(giraCapa(),tocaLoops());
+ vitrines=[...tela.querySelectorAll(".porta")].map(vitrine);vitrines.push(giraCapa(),tocaLoops());assina();
  const nome={home:"",sobre:"Sobre o João",portfolio:TIPOS[b]||"Portfólio",contatos:"Contatos",serie:(SERIES.find(s=>s.id===b)||{}).nome,projeto:(PROJETOS.find(p=>p.id===b)||{}).nome}[a];
  document.title=nome?nome+" | Jão":"Jão | Design, ilustração e animação";
  const alvo={home:"#/",sobre:"#/sobre",portfolio:"#/portfolio",projeto:"#/portfolio",serie:"#/portfolio",contatos:"#/contatos"}[a];
