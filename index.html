@@ -55,10 +55,10 @@ main:focus{outline:none}
 .capa{position:relative;background:#111;overflow:hidden}
 .capa>.planos:not(.slide){position:relative;height:calc(100vh - 88px);min-height:420px}
 .planos:not(.slide){opacity:0;transition:opacity .7s ease}.planos.pronto{opacity:1}.planos{overflow:hidden}.planos>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit;animation:plano 13s linear both;will-change:transform}
-@keyframes plano{from{transform:translateX(calc(var(--d)*-1)) scale(1.1)}to{transform:translateX(var(--d)) scale(1.1)}}
+@keyframes plano{from{transform:translateX(var(--d)) scale(1.1)}to{transform:translateX(calc(var(--d)*-1)) scale(1.1)}}
 .capa>img{width:100%;height:100%;object-fit:cover}
 .capa>.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease-in-out}.capa>.slide.on{opacity:1}
-.capa>img{animation:passeia 13s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(-3.4%)}to{transform:scale(1.08) translateX(3.4%)}}
+.capa>img{animation:passeia 13s linear both;will-change:transform}@keyframes passeia{from{transform:scale(1.08) translateX(3.4%)}to{transform:scale(1.08) translateX(-3.4%)}}
 .capa::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
 .capa h1{z-index:1;position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(20px,5vh,56px)}
 .capa h1 .assina{display:block;width:clamp(186px,26.8vw,412px)}
@@ -401,7 +401,7 @@ const calmo=matchMedia("(prefers-reduced-motion:reduce)"),temMouse=matchMedia("(
 /* Imagens que passam na capa: [imagem, enquadramento no celular] */
 const CAPAS=[["monstro","52% 50%"],["dino","12% 50%"],["estrada","80% 50%"],["fada","50% 50%"],["campo","78% 50%"]];
 /* Paralaxe: planos separados do PSD, do fundo para a frente, e quanto cada um anda */
-const PLANOS={monstro:["Ilustração de um monstro mecânico gigante em uma cidade destruída",[.5,1.3,2.3,3.7]]};
+const PLANOS={monstro:["Ilustração de um monstro mecânico gigante em uma cidade destruída",[.5,1.3,2.3,3.7]],dino:["",[.5,1.2,2.2,3.4]],fada:["",[.5,1.4,2,3.5]],estrada:["",[.5,1.3,2.3,3.7]],campo:["",[.5,1.2,2.1,3.6]]};
 function planos(n){const [alt,d]=PLANOS[n];return d.map((x,i)=>`<img src="img/planos/${n}-${i+1}.webp" alt="${i?"":alt}" style="--d:${x}%"${i?"":' fetchpriority="high"'}>`).join("")}
 function giraCapa(){const c=tela.querySelector(".capa");if(c){const b=c.querySelector(".planos");Promise.allSettled([...b.children].map(i=>i.decode())).then(()=>b.classList.add("pronto"))}
  if(!c||calmo.matches)return()=>{};
@@ -410,7 +410,7 @@ function giraCapa(){const c=tela.querySelector(".capa");if(c){const b=c.querySel
  function passa(){if(!vivo)return;if(document.hidden)return agenda();
   const n=(k+1)%CAPAS.length,nome=CAPAS[n][0],el=document.createElement(PLANOS[nome]?"div":"img");el.className="slide";
   if(PLANOS[nome]){el.className="slide planos";el.innerHTML=planos(nome);el.setAttribute("aria-hidden","true")}else{el.alt="";el.src=`img/${nome}.jpg`}
-  if(innerWidth<=820)el.style.objectPosition=CAPAS[n][1];
+  if(innerWidth<=820||nome==="dino")el.style.objectPosition=CAPAS[n][1];
   Promise.all((PLANOS[nome]?[...el.children]:[el]).map(i=>i.decode())).then(()=>{if(!vivo)return;const velhas=c.querySelectorAll(".slide");(velhas.length?velhas[velhas.length-1]:base).after(el);void el.offsetWidth;el.classList.add("on");
    k=n;setTimeout(()=>velhas.forEach(o=>o.remove()),2400);agenda()},()=>{k=n;if(vivo)agenda()})}
  agenda();return()=>{vivo=false;clearTimeout(timer)}}
